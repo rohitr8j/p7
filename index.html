@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="gate-locked">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BATMAN — Robert Pattinson | Editorial Archive</title>
+  <meta name="description" content="A black-and-red editorial scrollytelling tribute to Matt Reeves' The Batman (2022) starring Robert Pattinson." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/batman-logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="gate-locked">
+
+  <!-- Background Soundtrack (Always ON upon entry) -->
+  <audio id="bg-audio" loop preload="auto" autoplay>
+    <source src="assets/audio/Sajan%20Sajan%20x%20Batman%20(Official%20Music%20Video)%20%20Edit%20Groww%20%20Instagram%20Viral.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Subtle Film Grain Layer -->
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       PRELOADER & SPLASH ENTRY GATE (daddyyankee.com signature)
+       ====================================================================== -->
+  <div id="splash-gate" class="splash-gate" role="dialog" aria-modal="true" aria-label="Enter The Batman Archive">
+    <div class="splash-monogram" aria-hidden="true">
+      <svg viewBox="0 0 400 129" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 50.5 L118.9 0.8 L123.8 25.3 L133.6 45.6 L146.6 60.3 L179.2 74.1 L182.5 73.3 L193.9 54.6 L195.5 70.1 L205.3 70.1 L206.9 54.6 L218.3 73.3 L220 74.1 L236.3 68.4 L247.7 61.9 L252.5 61.1 L268.8 41.5 L277 22.8 L280.2 0 L399.2 47.3 L399.2 48.1 L382.9 48.1 L334 61.9 L330.8 64.4 L324.2 74.9 L319.3 86.4 L268.8 94.5 L241.1 111.6 L221.6 126.3 L218.3 127.9 L208.6 128.7 L184.1 128.7 L153.2 107.5 L132 95.3 L83.1 88.8 L70.1 66 L66.8 63.5 L17.9 50.5 L0 50.5 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <div class="splash-center">
+      <p class="splash-serif">October 31st, 2022 &middot; Gotham City</p>
+      <div class="splash-portrait-wrap">
+        <img src="assets/images/batman.jpg" alt="The Batman Silhouette" class="splash-portrait" />
+      </div>
+      <div id="splash-counter" class="splash-counter">0%</div>
+      <button id="splash-enter-btn" class="hairline-cta splash-enter" disabled>
+        <span class="hairline"></span>
+        <span>ENTER</span>
+        <span class="hairline"></span>
+      </button>
+      <p class="splash-audio-note">SOUNDTRACK ACTIVE &bull; CLICK ENTER TO EXPLORE</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       5-SLOT ADAPTIVE TOP NAVIGATION BAR
+       ====================================================================== -->
+  <header id="topbar" class="topbar" data-theme="dark">
+    <div class="topbar-inner">
+      <a href="#chapter-1" class="nav-slot nav-left-1">ARCHIVES</a>
+      <a href="#riddler-section" class="nav-slot nav-left-2">RIDDLER</a>
+
+      <a href="#hero" class="nav-monogram" aria-label="The Batman Home">
+        <svg viewBox="0 0 400 129" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 50.5 L118.9 0.8 L123.8 25.3 L133.6 45.6 L146.6 60.3 L179.2 74.1 L182.5 73.3 L193.9 54.6 L195.5 70.1 L205.3 70.1 L206.9 54.6 L218.3 73.3 L220 74.1 L236.3 68.4 L247.7 61.9 L252.5 61.1 L268.8 41.5 L277 22.8 L280.2 0 L399.2 47.3 L399.2 48.1 L382.9 48.1 L334 61.9 L330.8 64.4 L324.2 74.9 L319.3 86.4 L268.8 94.5 L241.1 111.6 L221.6 126.3 L218.3 127.9 L208.6 128.7 L184.1 128.7 L153.2 107.5 L132 95.3 L83.1 88.8 L70.1 66 L66.8 63.5 L17.9 50.5 L0 50.5 Z" fill="currentColor"/>
+        </svg>
+      </a>
+
+      <button id="nav-sound-btn" class="nav-slot nav-right-1" type="button">
+        SOUND: <span id="nav-sound-state">ON</span>
+      </button>
+      <button id="menu-open-btn" class="nav-slot nav-right-2" type="button" aria-expanded="false">MENU</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       FULL-SCREEN CRIMSON MENU OVERLAY (daddyyankee.com signature)
+       ====================================================================== -->
+  <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+    <div class="menu-overlay-bar">
+      <span class="menu-brand">THE BATMAN // ARCHIVE</span>
+      <button id="menu-close-btn" class="menu-close-btn" type="button">CLOSE &times;</button>
+    </div>
+
+    <div class="menu-overlay-grid">
+      <div class="menu-chapters">
+        <p class="menu-kicker">(Chapters)</p>
+        <a href="#chapter-1" class="menu-big-link" data-menu-link>
+          <span class="menu-num">1.</span> YEAR TWO
+        </a>
+        <a href="#chapter-2" class="menu-big-link" data-menu-link>
+          <span class="menu-num">2.</span> THE HUNT
+        </a>
+        <a href="#chapter-3" class="menu-big-link" data-menu-link>
+          <span class="menu-num">3.</span> RECKONING
+        </a>
+      </div>
+
+      <div class="menu-utility">
+        <p class="menu-kicker">(Navigate)</p>
+        <ul class="menu-util-list">
+          <li><a href="#hero" data-menu-link>THE BATMAN (2022)</a></li>
+          <li><a href="#reel-showcase" data-menu-link>NOIR REELS</a></li>
+          <li><a href="#arsenal-block" data-menu-link>BATSUIT &amp; BATMOBILE</a></li>
+          <li><a href="#riddler-section" data-menu-link>RATA ALADA CIPHER</a></li>
+          <li><a href="#climax" data-menu-link>VENGEANCE TO HOPE</a></li>
+        </ul>
+        <div class="menu-meta">
+          <p>STARRING ROBERT PATTINSON</p>
+          <p>DIRECTED BY MATT REEVES</p>
+          <p>CINEMATOGRAPHY BY GREIG FRASER</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         SECTION 1: FULL-BLEED VIDEO HERO (daddyyankee.com "LA POSTAL" energy)
+         ==================================================================== -->
+    <section id="hero" class="hero-band" data-nav-theme="dark">
+      <div class="hero-video-wrap" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/gotham-skyline.jpg">
+          <source src="assets/video/AQO46NkNaIARX2dLFMG7b7KA_QWy9Bc-fcGjVFgwFT5nHne2Y8MDjwm3wis2jT7__croHMeHcsghy1m0POG0qBqqFh51Ko1a6rIVkEY.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-crimson-wash"></div>
+      </div>
+
+      <div class="hero-editorial">
+        <div class="hero-top-meta">
+          <span class="serif-eyebrow">October 31st, 2022</span>
+          <span class="serif-eyebrow">(A Matt Reeves Film)</span>
+        </div>
+
+        <h1 class="hero-mega-title" aria-label="THE BATMAN">
+          <span class="hero-title-glow" aria-hidden="true"></span>
+          <svg class="hero-title-svg" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE BATMAN">
+            <defs>
+              <filter id="bat-grunge" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+              <clipPath id="hero-batman-clip">
+                <text x="450" y="314" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="250" letter-spacing="5" transform="translate(0, -24) scale(1, 1.18)">BATMAN</text>
+              </clipPath>
+            </defs>
+            <text x="450" y="54" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="60" letter-spacing="3" fill="#050507">THE</text>
+            <text x="450" y="314" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="250" letter-spacing="5" transform="translate(0, -24) scale(1, 1.18)" fill="#050507">BATMAN</text>
+            <g clip-path="url(#hero-batman-clip)">
+              <g transform="translate(82, 140) scale(1.84, 1.38)" filter="url(#bat-grunge)">
+                <path d="M0 50.5 L118.9 0.8 L123.8 25.3 L133.6 45.6 L146.6 60.3 L179.2 74.1 L182.5 73.3 L193.9 54.6 L195.5 70.1 L205.3 70.1 L206.9 54.6 L218.3 73.3 L220 74.1 L236.3 68.4 L247.7 61.9 L252.5 61.1 L268.8 41.5 L277 22.8 L280.2 0 L399.2 47.3 L399.2 48.1 L382.9 48.1 L334 61.9 L330.8 64.4 L324.2 74.9 L319.3 86.4 L268.8 94.5 L241.1 111.6 L221.6 126.3 L218.3 127.9 L208.6 128.7 L184.1 128.7 L153.2 107.5 L132 95.3 L83.1 88.8 L70.1 66 L66.8 63.5 L17.9 50.5 L0 50.5 Z" fill="#E50914" opacity="0.95"/>
+              </g>
+            </g>
+          </svg>
+        </h1>
+
+        <div class="hero-bottom-bar">
+          <a href="#intro-split" class="hairline-cta hairline-light">
+            <span class="hairline"></span>
+            <span>EXPLORE THE SHADOWS</span>
+            <span class="hairline"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: SPLIT PORTRAIT & 3-CHAPTER INDEX
+         (daddyyankee.com "DADDY | [Portrait] | YANKEE" transition)
+         ==================================================================== -->
+    <section id="intro-split" class="band band-obsidian intro-split" data-nav-theme="dark">
+      <div class="editorial-container">
+        <div class="split-triptych reveal">
+          <span class="triptych-word word-left">ROBERT</span>
+          <div class="triptych-frame sketchy-red">
+            <img src="assets/images/batman.jpg" alt="Robert Pattinson as The Batman crimson silhouette poster" />
+          </div>
+          <span class="triptych-word word-right">PATTINSON</span>
+        </div>
+
+        <nav class="chapter-index reveal" aria-label="Story Chapters">
+          <a href="#chapter-1" class="chapter-pill">
+            <span class="cp-title">YEAR TWO</span>
+            <span class="cp-sub">Oct 31 &mdash; Nov 1</span>
+          </a>
+          <a href="#chapter-2" class="chapter-pill">
+            <span class="cp-title">THE HUNT</span>
+            <span class="cp-sub">Riddler &amp; Underworld</span>
+          </a>
+          <a href="#chapter-3" class="chapter-pill">
+            <span class="cp-title">RECKONING</span>
+            <span class="cp-sub">Vengeance &mdash; Hope</span>
+          </a>
+        </nav>
+
+        <div class="intro-manifesto reveal">
+          <p class="manifesto-lead">
+            Two years of nights stalking the rain-soaked streets of Gotham have turned Bruce Wayne into a nocturnal animal. When a sadistic killer targets the city&rsquo;s corrupt elite, the vigilante must become the World&rsquo;s Greatest Detective.
+          </p>
+          <p class="the-history-marker">THE CASE FILE</p>
+          <div class="vertical-axis-short" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 1: YEAR TWO (Asymmetric 2-Column Editorial Timeline Split)
+         ==================================================================== -->
+    <section id="chapter-1" class="band band-charcoal timeline-band" data-nav-theme="dark">
+      <div class="editorial-container timeline-grid">
+        <div class="timeline-left">
+          <div class="sticky-col">
+            <span class="chapter-serif-tag">1. Year Two</span>
+            <div class="mega-year reveal">2022</div>
+            <p class="paren-note">(Thursday, October 31st)</p>
+          </div>
+        </div>
+
+        <div class="timeline-right">
+          <div class="timeline-axis" aria-hidden="true"></div>
+
+          <article class="timeline-node reveal">
+            <p class="node-kicker">WAYNE JOURNAL // ENTRY 01</p>
+            <h2 class="node-heading">THE SHADOWS ARE WATCHING</h2>
+            <p class="node-copy">
+              &ldquo;The city streets are crowded for the holiday. Even with the rain. Hidden in the chaos is the element, waiting to strike like snakes. And I&rsquo;m there too. Watching.&rdquo;
+            </p>
+            <div class="media-frame sketchy-red">
+              <img src="assets/images/images%20(1).jpg" alt="Batman silhouetted on a Gotham rooftop overlooking the city at dawn" />
+              <span class="media-caption">(Watching Over Gotham &mdash; Year Two)</span>
+            </div>
+          </article>
+
+          <article class="timeline-node reveal">
+            <p class="node-kicker">NOCTURNAL REEL // EXHIBIT 02</p>
+            <h2 class="node-heading">I AM VENGEANCE</h2>
+            <p class="node-copy">
+              Stripping away polished superhero myth, Matt Reeves and cinematographer Greig Fraser frame Gotham through custom ARRI Alfa anamorphic lenses, practical crimson flares, and relentless rainfall.
+            </p>
+            <div class="media-frame sketchy-red video-frame">
+              <video autoplay muted loop playsinline>
+                <source src="assets/video/AQPcJRQ31eWAjiahT01hbiuGf4sUT15zCAcfxDWvK96ukSWCL9Ga-DL7eNCVdF0IRThWM0sahkBfOlAUD6lfytjcGSHXWLSjflHKOao.mp4" type="video/mp4" />
+              </video>
+              <span class="media-caption">(Gotham Underground &mdash; Motion Archive)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-BLEED CRIMSON POSTER BAND #1 (daddyyankee.com "2002 THE RISE")
+         ==================================================================== -->
+    <section class="band band-crimson poster-interlude" data-nav-theme="crimson">
+      <div class="editorial-container poster-interlude-grid">
+        <div class="poster-stack reveal">
+          <span class="poster-serif-ink">October 31st</span>
+          <h2 class="poster-mega-stack">
+            <span>I AM</span>
+            <span class="ink-obsidian">THE</span>
+            <span>SHADOWS</span>
+          </h2>
+        </div>
+
+        <div class="poster-inset-wrap reveal">
+          <div class="media-frame sketchy-obsidian">
+            <img src="assets/images/gotham-skyline.jpg" alt="Rain-drenched Gotham Square at night" />
+          </div>
+          <p class="poster-inset-caption">(Gotham City &mdash; Precinct 01)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 2: THE HUNT (Underworld, Cast & The Batmobile)
+         ==================================================================== -->
+    <section id="chapter-2" class="band band-obsidian timeline-band" data-nav-theme="dark">
+      <div class="editorial-container timeline-grid">
+        <div class="timeline-left">
+          <div class="sticky-col">
+            <span class="chapter-serif-tag">2. The Hunt</span>
+            <div class="mega-year reveal">NOIR</div>
+            <p class="paren-note">(Gotham&rsquo;s Underworld)</p>
+          </div>
+        </div>
+
+        <div class="timeline-right">
+          <div class="timeline-axis" aria-hidden="true"></div>
+
+          <article class="timeline-node reveal">
+            <p class="node-kicker">PERSONS OF INTEREST // GCPD FILES</p>
+            <h2 class="node-heading">THE PLAYERS IN THE DARK</h2>
+            <p class="node-copy">
+              Every clue left by the Riddler drags Batman deeper into Gotham&rsquo;s power structure—crossing paths with cat burglar Selina Kyle, honest cop Lt. James Gordon, mob lieutenant Oswald Cobblepot, and crime boss Carmine Falcone.
+            </p>
+
+            <div class="cast-editorial-list">
+              <div class="cast-row">
+                <span class="cast-role">THE BATMAN</span>
+                <span class="cast-actor">Robert Pattinson</span>
+                <span class="cast-tag">(Vigilante)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">CATWOMAN</span>
+                <span class="cast-actor">Zo&euml; Kravitz</span>
+                <span class="cast-tag">(Selina Kyle)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">THE RIDDLER</span>
+                <span class="cast-actor">Paul Dano</span>
+                <span class="cast-tag">(Edward Nashton)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">LT. JIM GORDON</span>
+                <span class="cast-actor">Jeffrey Wright</span>
+                <span class="cast-tag">(GCPD Ally)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">THE PENGUIN</span>
+                <span class="cast-actor">Colin Farrell</span>
+                <span class="cast-tag">(Iceberg Lounge)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">ALFRED PENNYWORTH</span>
+                <span class="cast-actor">Andy Serkis</span>
+                <span class="cast-tag">(Confidant)</span>
+              </div>
+              <div class="cast-row">
+                <span class="cast-role">CARMINE FALCONE</span>
+                <span class="cast-actor">John Turturro</span>
+                <span class="cast-tag">(Kingpin)</span>
+              </div>
+            </div>
+          </article>
+
+          <article id="arsenal-block" class="timeline-node reveal">
+            <p class="node-kicker">TACTICAL HARDWARE // PURSUIT INTERCEPTOR</p>
+            <h2 class="node-heading">THE BATMOBILE</h2>
+            <p class="node-copy">
+              Forged like a horror-movie predator out of a heavily armored 1968 muscle car with an exposed rear jet turbine. When its blue-and-crimson afterburner ignites in the rain, Gotham&rsquo;s highway becomes a hunting ground.
+            </p>
+            <div class="media-frame sketchy-red">
+              <img src="assets/images/batmobile-noir.jpg" alt="Armored muscle car Batmobile glowing red in the rain" />
+              <span class="media-caption">(Twin-Turbo V8 &times; Rear Jet Afterburner)</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-BLEED VIDEO REEL #3 INTERLUDE ("FEAR IS A TOOL")
+         ==================================================================== -->
+    <section id="reel-showcase" class="video-interlude" data-nav-theme="dark">
+      <video class="interlude-video" autoplay muted loop playsinline>
+        <source src="assets/video/AQPexzLF3ydTGoih0ziRlC1jVXf_0VS_k5D_HuZf70SVzhz8-n2I4Gw6PTWoTjorsMnl73YacT1OnCskK6vY9MeRtXPDAmIELQ2Fdwk.mp4" type="video/mp4" />
+      </video>
+      <div class="interlude-scrim"></div>
+      <div class="interlude-content reveal">
+        <span class="serif-eyebrow">(The Bat-Signal)</span>
+        <h2 class="interlude-mega">FEAR IS A TOOL</h2>
+        <p class="interlude-sub">
+          &ldquo;When that light hits the sky, it&rsquo;s not just a call. It&rsquo;s a warning.&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FULL-BLEED CRIMSON POSTER BAND #2 (ACCOLADES & IMPACT)
+         ==================================================================== -->
+    <section class="band band-crimson accolades-band" data-nav-theme="crimson">
+      <div class="editorial-container accolades-inner reveal">
+        <p class="accolades-serif">(Worldwide Critical &amp; Box Office Impact)</p>
+        <h2 class="accolades-mega">
+          <span>$772.3 MILLION</span>
+          <span class="ink-obsidian">3 OSCAR NOMINATIONS</span>
+          <span>4 BAFTA NOMINATIONS</span>
+        </h2>
+        <p class="accolades-sub">
+          ORIGINAL SCORE BY MICHAEL GIACCHINO &bull; FEATURING NIRVANA&rsquo;S &ldquo;SOMETHING IN THE WAY&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 3: RECKONING & INTERACTIVE RIDDLER CIPHER
+         ==================================================================== -->
+    <section id="chapter-3" class="band band-charcoal timeline-band" data-nav-theme="dark">
+      <div class="editorial-container timeline-grid">
+        <div class="timeline-left">
+          <div class="sticky-col">
+            <span class="chapter-serif-tag">3. Reckoning</span>
+            <div class="mega-year reveal">&lt;?&gt;</div>
+            <p class="paren-note">(rataalada.com)</p>
+          </div>
+        </div>
+
+        <div class="timeline-right">
+          <div class="timeline-axis" aria-hidden="true"></div>
+
+          <article id="riddler-section" class="timeline-node reveal">
+            <p class="node-kicker">ENCRYPTED SIGNAL // SOLVE TO UNLOCK</p>
+            <h2 class="node-heading">NO MORE LIES</h2>
+            <p class="node-copy">
+              The Riddler left three ciphers for the Batman. Decode them below to uncover the final journal entry from November 6th.
+            </p>
+
+            <div class="riddler-terminal">
+              <div class="term-header">
+                <span>rataalada.com // LIVE_SIGNAL</span>
+                <span id="riddle-progress" class="term-count">0 / 3 DECODED</span>
+              </div>
+              <div id="terminal-output" class="term-body" aria-live="polite">
+                <p class="t-muted">&gt;&gt; YOU ARE EL RATA ALADA. LET&rsquo;S PLAY A GAME.</p>
+                <p id="riddle-prompt" class="t-question"></p>
+              </div>
+              <form id="riddle-form" class="term-form" autocomplete="off">
+                <span class="t-caret">&lt;?&gt;</span>
+                <input id="riddle-input" type="text" placeholder="Enter your answer..." aria-label="Riddle Answer" required />
+                <button type="submit" class="term-btn">DECODE</button>
+                <button type="button" id="riddle-hint-btn" class="term-btn term-btn-ghost">HINT</button>
+              </form>
+              <div id="riddle-unlocked" class="term-unlocked hidden">
+                <p><strong>[CLASSIFIED ENTRY UNLOCKED]</strong> &ldquo;Vengeance won&rsquo;t change the past. Mine or anyone else&rsquo;s. I have to become more. People need hope.&rdquo;</p>
+                <button id="riddle-reset-btn" class="term-btn term-btn-ghost" type="button">REPLAY CIPHERS</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CLIMAX & EDITORIAL FOOTER BOOKEND (daddyyankee.com "THE NEXT ERA")
+         ==================================================================== -->
+    <section id="climax" class="band band-obsidian climax-band" data-nav-theme="dark">
+      <div class="editorial-container climax-inner reveal">
+        <p class="serif-eyebrow">(November 6th &mdash; Epilogue)</p>
+        <h2 class="climax-mega">
+          <span>VENGEANCE</span>
+          <span class="ink-crimson">BECOMES</span>
+          <span>HOPE</span>
+        </h2>
+        <p class="climax-copy">
+          Emerging from the flooded ruins of Gotham Square Garden holding a crimson flare, Batman leads the city out of the dark—no longer just a symbol of fear, but a beacon of survival.
+        </p>
+
+        <div class="climax-actions">
+          <a href="#hero" class="hairline-cta hairline-red">
+            <span class="hairline"></span>
+            <span>BACK TO THE TOP</span>
+            <span class="hairline"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="editorial-footer" data-nav-theme="dark">
+    <div class="editorial-container footer-top">
+      <div class="footer-monogram" aria-hidden="true">
+        <svg viewBox="0 0 400 129" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 50.5 L118.9 0.8 L123.8 25.3 L133.6 45.6 L146.6 60.3 L179.2 74.1 L182.5 73.3 L193.9 54.6 L195.5 70.1 L205.3 70.1 L206.9 54.6 L218.3 73.3 L220 74.1 L236.3 68.4 L247.7 61.9 L252.5 61.1 L268.8 41.5 L277 22.8 L280.2 0 L399.2 47.3 L399.2 48.1 L382.9 48.1 L334 61.9 L330.8 64.4 L324.2 74.9 L319.3 86.4 L268.8 94.5 L241.1 111.6 L221.6 126.3 L218.3 127.9 L208.6 128.7 L184.1 128.7 L153.2 107.5 L132 95.3 L83.1 88.8 L70.1 66 L66.8 63.5 L17.9 50.5 L0 50.5 Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="footer-wordmark">
+        <svg class="footer-title-svg" viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="THE BATMAN">
+          <defs>
+            <filter id="footer-bat-grunge" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <clipPath id="footer-batman-clip">
+              <text x="450" y="314" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="250" letter-spacing="5" transform="translate(0, -24) scale(1, 1.18)">BATMAN</text>
+            </clipPath>
+          </defs>
+          <text x="450" y="54" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="60" letter-spacing="3" fill="#E50914">THE</text>
+          <text x="450" y="314" text-anchor="middle" font-family="'Anton', Impact, sans-serif" font-size="250" letter-spacing="5" transform="translate(0, -24) scale(1, 1.18)" fill="#E50914">BATMAN</text>
+          <g clip-path="url(#footer-batman-clip)">
+            <g transform="translate(82, 140) scale(1.84, 1.38)" filter="url(#footer-bat-grunge)">
+              <path d="M0 50.5 L118.9 0.8 L123.8 25.3 L133.6 45.6 L146.6 60.3 L179.2 74.1 L182.5 73.3 L193.9 54.6 L195.5 70.1 L205.3 70.1 L206.9 54.6 L218.3 73.3 L220 74.1 L236.3 68.4 L247.7 61.9 L252.5 61.1 L268.8 41.5 L277 22.8 L280.2 0 L399.2 47.3 L399.2 48.1 L382.9 48.1 L334 61.9 L330.8 64.4 L324.2 74.9 L319.3 86.4 L268.8 94.5 L241.1 111.6 L221.6 126.3 L218.3 127.9 L208.6 128.7 L184.1 128.7 L153.2 107.5 L132 95.3 L83.1 88.8 L70.1 66 L66.8 63.5 L17.9 50.5 L0 50.5 Z" fill="#050507" opacity="0.96"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="footer-credits">
+        Tribute Archive &bull; <em>The Batman</em> (2022) &bull; Robert Pattinson &bull; Directed by Matt Reeves
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       PERSISTENT BOTTOM-RIGHT CIRCULAR AUDIO WAVEFORM BUTTON
+       (Exact daddyyankee.com signature control)
+       ====================================================================== -->
+  <div class="audio-fab-wrap">
+    <div class="audio-fab-panel">
+      <span class="fab-track">SAJAN SAJAN &times; BATMAN</span>
+      <input id="audio-volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volume" />
+    </div>
+    <button id="audio-fab" class="audio-fab playing" type="button" aria-pressed="true" aria-label="Toggle Background Soundtrack">
+      <span class="wave-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

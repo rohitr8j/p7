@@ -1,0 +1,10 @@
+{
+  "name": "the-batman-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Black-and-red editorial tribute website for The Batman (2022)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

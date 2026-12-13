@@ -4,7 +4,8 @@
   "private": true,
   "description": "Black-and-red editorial tribute website for The Batman (2022)",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js"
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "build": "echo Static site ready"
   }
 }
